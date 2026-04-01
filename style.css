@@ -1,0 +1,498 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+:root {
+  --neon: #00d4ff;
+  --neon2: #ff2244;
+  --neon3: #ff6600;
+}
+
+body {
+  background: #000008;
+  overflow: hidden;
+  font-family: "Rajdhani", sans-serif;
+  cursor: none;
+}
+
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #000820 0%, #000005 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+#loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loader-planet {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4488ff, #0011aa 60%, #000033);
+  box-shadow: 0 0 40px rgba(0, 100, 255, 0.6), inset -15px -10px 30px rgba(0, 0, 0, 0.8);
+  animation: spin 2s linear infinite, pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 40px rgba(0, 100, 255, 0.4);
+  }
+  to {
+    box-shadow: 0 0 80px rgba(0, 150, 255, 0.9);
+  }
+}
+.loader-text {
+  font-family: "Orbitron", monospace;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #00d4ff;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 20px #00d4ff, 0 0 40px #00d4ff;
+}
+
+.loader-sub {
+  font-size: 1rem;
+  color: rgba(0, 212, 255, 0.6);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 3px;
+  background: rgba(0, 212, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.loader-bar .loader-fill {
+  height: 100%;
+  width: 0%;
+  background: #00d4ff;
+  box-shadow: 0 0 10px #00d4ff;
+  transition: width 0.1s ease;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+#title-badge {
+  font-family: "Orbitron", monospace;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #00d4ff;
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 15px #00d4ff;
+  padding: 6px 20px;
+  background: rgba(0, 10, 30, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 4px;
+  backdrop-filter: blur(10px);
+}
+
+#stats-panel {
+  display: flex;
+  gap: 24px;
+  background: rgba(0, 10, 30, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  padding: 10px 20px;
+  backdrop-filter: blur(10px);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  color: rgba(0, 212, 255, 0.6);
+  letter-spacing: 0.15em;
+  font-family: "Orbitron", monospace;
+}
+
+.stat-bar {
+  width: 120px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+}
+
+.stat-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ff88, #ff6600, #ff2244);
+  box-shadow: 0 0 6px #00ff88;
+  transition: width 0.3s ease, box-shadow 0.3s;
+  border-radius: 3px;
+}
+
+.stat-value {
+  font-family: "Orbitron", monospace;
+  font-size: 0.85rem;
+  color: #00d4ff;
+  min-width: 36px;
+  text-align: right;
+}
+
+#weapon-panel {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+  background: rgba(0, 10, 30, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 12px;
+  padding: 16px 12px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 30px rgba(0, 100, 200, 0.2), inset 0 0 20px rgba(0, 0, 0, 0.4);
+  min-width: 130px;
+}
+
+.panel-header {
+  font-family: "Orbitron", monospace;
+  font-size: 0.65rem;
+  color: rgba(0, 212, 255, 0.5);
+  letter-spacing: 0.3em;
+  text-align: center;
+  margin-bottom: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.weapon-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.weapon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(0, 20, 40, 0.5);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-align: left;
+  width: 100%;
+}
+.weapon-btn .weapon-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.weapon-btn .weapon-name {
+  flex: 1;
+  font-weight: 600;
+}
+.weapon-btn .weapon-key {
+  font-family: "Orbitron", monospace;
+  font-size: 0.6rem;
+  color: rgba(0, 212, 255, 0.4);
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+.weapon-btn:hover {
+  background: rgba(0, 100, 200, 0.2);
+  border-color: rgba(0, 212, 255, 0.4);
+  color: white;
+  transform: translateX(-2px);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+}
+.weapon-btn:hover .weapon-key {
+  color: #00d4ff;
+}
+.weapon-btn.active {
+  background: rgba(0, 150, 255, 0.15);
+  border-color: #00d4ff;
+  color: white;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3), inset 0 0 10px rgba(0, 212, 255, 0.05);
+}
+.weapon-btn.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 2px;
+  background: #00d4ff;
+  border-radius: 2px;
+  box-shadow: 0 0 8px #00d4ff;
+}
+
+#reset-btn,
+#meteor-btn {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 34, 68, 0.3);
+  background: rgba(255, 34, 68, 0.08);
+  color: #ff2244;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+#reset-btn:hover,
+#meteor-btn:hover {
+  background: rgba(255, 34, 68, 0.2);
+  border-color: #ff2244;
+  box-shadow: 0 0 12px rgba(255, 34, 68, 0.3);
+  transform: translateX(-2px);
+}
+#reset-btn:active,
+#meteor-btn:active {
+  transform: scale(0.97);
+}
+
+#meteor-btn {
+  border-color: rgba(255, 102, 0, 0.3);
+  background: rgba(255, 102, 0, 0.08);
+  color: #ff6600;
+}
+#meteor-btn:hover {
+  background: rgba(255, 102, 0, 0.2);
+  border-color: #ff6600;
+  box-shadow: 0 0 12px rgba(255, 102, 0, 0.3);
+}
+
+#event-log {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  z-index: 100;
+  pointer-events: none;
+  max-width: 300px;
+}
+
+.event-item {
+  font-size: 0.75rem;
+  color: rgba(0, 212, 255, 0.8);
+  font-family: "Rajdhani", sans-serif;
+  letter-spacing: 0.05em;
+  background: rgba(0, 10, 30, 0.7);
+  padding: 4px 10px;
+  border-left: 2px solid #00d4ff;
+  border-radius: 0 4px 4px 0;
+  animation: fadeInLog 0.3s ease;
+}
+.event-item.warn {
+  color: #ff6600;
+  border-color: #ff6600;
+}
+.event-item.danger {
+  color: #ff2244;
+  border-color: #ff2244;
+}
+.event-item.alien {
+  color: #aa00ff;
+  border-color: #aa00ff;
+}
+
+@keyframes fadeInLog {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+#crosshair {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 200;
+  transform: translate(-50%, -50%);
+}
+#crosshair::before, #crosshair::after {
+  content: "";
+  position: absolute;
+  background: #00d4ff;
+  box-shadow: 0 0 6px #00d4ff;
+}
+#crosshair::before {
+  width: 2px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#crosshair::after {
+  width: 100%;
+  height: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#crosshair.weapon-laser::before, #crosshair.weapon-laser::after {
+  background: #ff4422;
+  box-shadow: 0 0 8px #ff4422;
+}
+#crosshair.weapon-missile::before, #crosshair.weapon-missile::after {
+  background: #ffaa00;
+  box-shadow: 0 0 8px #ffaa00;
+}
+#crosshair.weapon-asteroid::before, #crosshair.weapon-asteroid::after {
+  background: #ff6600;
+  box-shadow: 0 0 8px #ff6600;
+}
+#crosshair.weapon-blackhole::before, #crosshair.weapon-blackhole::after {
+  background: #aa00ff;
+  box-shadow: 0 0 8px #aa00ff;
+}
+#crosshair.weapon-alien::before, #crosshair.weapon-alien::after {
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+}
+#crosshair.weapon-nuke::before, #crosshair.weapon-nuke::after {
+  background: #ff2244;
+  box-shadow: 0 0 10px #ff2244;
+}
+
+#flash-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 150;
+  opacity: 0;
+  background: white;
+  mix-blend-mode: screen;
+}
+
+#death-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse, rgba(255, 50, 0, 0.3), rgba(0, 0, 0, 0.95));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  z-index: 500;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+#death-screen.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.death-title {
+  font-family: "Orbitron", monospace;
+  font-size: 4rem;
+  font-weight: 900;
+  color: #ff2244;
+  text-shadow: 0 0 30px #ff2244, 0 0 60px #ff2244;
+  animation: glitch 0.5s infinite;
+}
+
+@keyframes glitch {
+  0%, 100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 1px);
+  }
+  40% {
+    transform: translate(2px, -1px);
+  }
+  60% {
+    transform: translate(-1px, 2px);
+  }
+  80% {
+    transform: translate(1px, -2px);
+  }
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #weapon-panel {
+    right: 8px;
+    padding: 10px 8px;
+    min-width: 110px;
+  }
+  .weapon-btn {
+    padding: 6px 8px;
+    font-size: 0.68rem;
+  }
+  #title-badge {
+    font-size: 0.8rem;
+  }
+  .stat-bar {
+    width: 80px;
+  }
+  .death-title {
+    font-size: 2.5rem;
+  }
+}/*# sourceMappingURL=style.css.map */

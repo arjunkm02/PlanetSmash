@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PLANET SMASH</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="loader-planet"></div>
+            <div class="loader-text">PLANET SMASH</div>
+            <div class="loader-sub">Loading Universe...</div>
+            <div class="loader-bar">
+                <div class="loader-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div id="title-badge">🌍 PLANET SMASH</div>
+        <div id="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">DESTRUCTION</span>
+                <div class="stat-bar">
+                    <div class="stat-fill" id="destruction-fill"></div>
+                </div>
+                <span class="stat-value" id="destruction-pct">0%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">FPS</span>
+                <span class="stat-value" id="fps-counter">60</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weapon Panel -->
+    <div id="weapon-panel">
+        <div class="panel-header">ARSENAL</div>
+        <div class="weapon-grid">
+            <button class="weapon-btn active" data-weapon="laser" title="Laser Beam">
+                <span class="weapon-icon">⚡</span>
+                <span class="weapon-name">LASER</span>
+                <span class="weapon-key">1</span>
+            </button>
+            <button class="weapon-btn" data-weapon="missile" title="Nuclear Missile">
+                <span class="weapon-icon">🚀</span>
+                <span class="weapon-name">MISSILE</span>
+                <span class="weapon-key">2</span>
+            </button>
+            <button class="weapon-btn" data-weapon="asteroid" title="Asteroid Strike">
+                <span class="weapon-icon">☄️</span>
+                <span class="weapon-name">ASTEROID</span>
+                <span class="weapon-key">3</span>
+            </button>
+            <button class="weapon-btn" data-weapon="blackhole" title="Black Hole">
+                <span class="weapon-icon">🕳️</span>
+                <span class="weapon-name">BLACK HOLE</span>
+                <span class="weapon-key">4</span>
+            </button>
+            <button class="weapon-btn" data-weapon="alien" title="Alien Invasion">
+                <span class="weapon-icon">👾</span>
+                <span class="weapon-name">ALIEN</span>
+                <span class="weapon-key">5</span>
+            </button>
+            <button class="weapon-btn" data-weapon="nuke" title="Planet Buster Nuke">
+                <span class="weapon-icon">💣</span>
+                <span class="weapon-name">NUKE</span>
+                <span class="weapon-key">6</span>
+            </button>
+        </div>
+        <button id="reset-btn">↺ RESET PLANET</button>
+        <button id="meteor-btn">☄ METEOR SHOWER</button>
+    </div>
+
+    <!-- Event log -->
+    <div id="event-log"></div>
+
+    <!-- Crosshair -->
+    <div id="crosshair"></div>
+
+    <!-- Explosion flash overlay -->
+    <div id="flash-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
